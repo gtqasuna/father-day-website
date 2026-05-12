@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>父亲节快乐 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(145deg, #fdf6ed 0%, #f5e6d3 100%);
+            color: #4a3728;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== 封面 ===== */
+        .cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .cover h1 {
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            color: #c0392b;
+            letter-spacing: 0.3em;
+            text-shadow: 2px 2px 0 rgba(192, 57, 43, 0.15);
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .cover .sub {
+            font-size: clamp(1rem, 3vw, 1.6rem);
+            color: #7f5e3e;
+            margin-top: 1.5rem;
+            letter-spacing: 0.15em;
+            animation: fadeInUp 1.5s ease 0.3s both;
+        }
+
+        .cover .scroll-hint {
+            margin-top: 3rem;
+            font-size: 0.95rem;
+            color: #a0846c;
+            animation: bounce 2s infinite, fadeIn 2s ease 1s both;
+        }
+
+        /* ===== 通用区 ===== */
+        section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #c0392b;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #c0392b;
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== 祝福信 ===== */
+        .letter {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #4a3728;
+            backdrop-filter: blur(6px);
+        }
+
+        .letter p {
+            text-indent: 2em;
+            margin-bottom: 1.2rem;
+        }
+
+        .letter .sign {
+            text-align: right;
+            margin-top: 2rem;
+            font-weight: bold;
+            font-size: 1.15rem;
+            text-indent: 0;
+        }
+
+        .egg-area {
+            text-align: center;
+            padding: 3rem 2rem 5rem;
+        }
+
+        .egg-btn {
+            background: #c0392b;
+            color: #fff;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3);
+            font-family: inherit;
+        }
+
+        .egg-btn:hover {
+            background: #a93226;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(192, 57, 43, 0.4);
+        }
+
+        .egg-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== 爱心弹幕容器 ===== */
+        #shout-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .shout-item {
+            position: absolute;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #c0392b;
+            white-space: nowrap;
+            animation: flyAcross 3.5s linear forwards;
+            opacity: 0.9;
+            text-shadow: 0 0 6px rgba(192,57,43,0.3);
+        }
+
+        .heart-float {
+            position: fixed;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 1000;
+            animation: heartRise 2s ease-out forwards;
+        }
+
+        /* ===== 动画 ===== */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(8px); }
+        }
+
+        @keyframes flyAcross {
+            0%   { transform: translateX(100vw); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateX(-100%); opacity: 0; }
+        }
+
+        @keyframes heartRise {
+            0%   { opacity: 1; transform: translateY(0) scale(0.5); }
+            50%  { opacity: 1; transform: translateY(-120px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-250px) scale(0.8); }
+        }
+
+        /* ===== 页脚 ===== */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #a0846c;
+            font-size: 0.9rem;
+            border-top: 1px solid #e5d5c3;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 500px) {
+            section { padding: 2.5rem 1.2rem; }
+            .letter { padding: 1.5rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======== 封面 ======== -->
+    <header class="cover">
+        <h1>父亲节快乐</h1>
+        <p class="sub">爸，有些话想对您说……</p>
+        <p class="scroll-hint">↓ 向下滑动 ↓</p>
+    </header>
+
+    <!-- ======== 祝福信 ======== -->
+    <section>
+        <h2 class="section-title">💌 给爸爸的一封信</h2>
+        <div class="letter">
+            <p>
+                今天是父亲节。想了想，还是给您写点什么吧。
+            </p>
+            <p>
+                咱们爷俩平时话不多，您忙您的，我忙我的，
+                有时候坐在一起也不知道该开口说啥。
+                但心里头，您是我爸这件事从来没变过。
+            </p>
+            <p>
+                谢谢您那些没说出来、但都做到了的事。
+                我不太会表达，您也是。
+                就趁今天这个日子，跟您说一声——
+            </p>
+            <p>
+                父亲节快乐，亲爱的老爸。注意身体，注意休息。
+            </p>
+            <div class="sign">
+                儿子 · 高天棋
+                <br>
+                <span style="font-weight:normal;font-size:0.9rem;color:#8b6f50;">2025年父亲节</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="egg-area">
+        <h2 class="section-title" style="margin-bottom:1.5rem;">🎉 点一下，有惊喜</h2>
+        <button class="egg-btn" onclick="triggerEgg()">❤️ 点击传递祝福 ❤️</button>
+        <p style="margin-top:1.2rem;color:#8b6f50;font-size:0.95rem;">
+            每点一次，都是对爸爸的爱～
+        </p>
+    </div>
+
+    <!-- ======== 弹幕容器 ======== -->
+    <div id="shout-container"></div>
+
+    <!-- ======== 页脚 ======== -->
+    <footer>
+        <p>© 2025 高天棋 · 献给最爱的爸爸</p>
+    </footer>
+
+    <script>
+        const messages = [
+            "爸爸我爱你 ❤️",
+            "父亲节快乐 🎉",
+            "您辛苦了 🙏",
+            "您是我心中的超人 🦸",
+            "谢谢您，爸 💪",
+            "祝您健康长寿 🌿",
+            "有您真好 😊",
+            "永远爱您 🌹"
+        ];
+
+        function triggerEgg() {
+            // 1. 随机选一条祝福弹幕
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+            const el = document.createElement("div");
+            el.className = "shout-item";
+            el.textContent = msg;
+            el.style.top = (15 + Math.random() * 70) + "%";
+            el.style.fontSize = (1.2 + Math.random() * 0.8) + "rem";
+            document.getElementById("shout-container").appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+
+            // 2. 升起几颗爱心
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement("div");
+                    heart.className = "heart-float";
+                    heart.textContent = "❤️";
+                    heart.style.left = (20 + Math.random() * 60) + "%";
+                    heart.style.bottom = "10%";
+                    heart.style.fontSize = (1.2 + Math.random() * 1) + "rem";
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2200);
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
